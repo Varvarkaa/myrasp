@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Расписание</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Расписание">
+<meta name="theme-color" content="#fde6f1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--ink:#3a2a3d;--mut:#8d7a93;--pk:#e8739f;--gl:rgba(255,255,255,.55);--br:rgba(255,255,255,.8);--sh:0 8px 30px rgba(220,120,170,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font:16px/1.4 -apple-system,"SF Pro Text",system-ui,sans-serif;color:var(--ink);background:#fde9f2;overflow:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,#fff0f7,#fbdcec 45%,#efd9fa);overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.75}
+#app{height:100%;padding-top:env(safe-area-inset-top)}
+main{height:100%;overflow-y:auto;padding:12px 14px 130px;-webkit-overflow-scrolling:touch}
+.glass{background:var(--gl);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--br);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+h1{font:700 28px/1.1 "New York",Georgia,serif;margin:6px 4px 14px}
+h2{font:700 22px/1.2 "New York",Georgia,serif;margin:0 0 12px}
+h2 small,h3 small{display:block;font:400 13px -apple-system,sans-serif;color:var(--mut);margin-top:3px}
+h3{margin:16px 0 6px;font-size:15px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start}
+.gb{width:40px;height:40px;border-radius:50%;border:1px solid var(--br);background:var(--gl);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:18px;color:var(--ink)}
+.cal{padding:14px;margin-bottom:16px}
+.cn{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cn b{letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+.gr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.wh{font-size:11px;color:var(--mut);padding:4px 0}
+.dc{position:relative;aspect-ratio:1;border:0;background:none;border-radius:50%;font:inherit;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.dc.o{color:#cdbdd2}.dc.t{font-weight:700;color:var(--pk)}
+.dc.s{background:linear-gradient(145deg,#f58ab5,#e8739f);color:#fff;box-shadow:0 6px 16px rgba(232,115,159,.45)}
+.dc u{position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--pk)}.dc.s u{background:#fff}
+.ls{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-bottom:10px;text-align:left;font:inherit;color:var(--ink)}
+.ls b{min-width:52px;color:var(--pk)}.ls span{flex:1;display:flex;flex-direction:column}
+.ls em{font-size:13px;color:var(--mut);font-style:normal}.ls i{font-style:normal;color:var(--pk);font-weight:700}
+.ls.cx strong{text-decoration:line-through;color:var(--mut)}
+.nt{padding:10px 14px;margin-bottom:14px;font-size:14px;width:100%;text-align:left;font-family:inherit;color:var(--ink)}.nt b{color:var(--pk)}
+.mut{color:var(--mut);font-size:13px}
+nav{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;padding:6px;z-index:5;border-radius:30px}
+nav button{flex:1;border:0;background:none;font:inherit;font-size:11px;color:var(--mut);padding:7px 0;border-radius:24px}
+nav button span{display:block;font-size:20px}nav button.on{background:rgba(255,255,255,.85);color:var(--pk);font-weight:600}
+.fab{position:fixed;right:22px;bottom:calc(94px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(145deg,#f7a0c4,#e8739f);color:#fff;font-size:32px;box-shadow:0 10px 24px rgba(232,115,159,.5);z-index:5}
+#ov{position:fixed;inset:0;z-index:10;background:rgba(80,30,60,.25);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-end}
+#sh{width:100%;max-height:90%;overflow:auto;padding:20px 18px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:rgba(255,246,251,.88)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid var(--br);border-radius:14px;padding:10px 12px;margin-top:4px}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
+label{display:block;font-size:13px;color:var(--mut);margin-top:10px}label.ck2{display:flex;align-items:center;font-size:15px;color:var(--ink)}
+.bt{display:flex;gap:8px;flex-wrap:wrap}
+.bt button{flex:1;padding:10px 6px;border:1px solid var(--br);background:rgba(255,255,255,.75);border-radius:14px;font:inherit;font-size:14px;color:var(--ink)}
+.bt button.on{background:var(--pk);color:#fff;border-color:var(--pk)}
+.pr{display:block;width:100%;padding:13px;border:0;border-radius:16px;background:linear-gradient(145deg,#f7a0c4,#e8739f);color:#fff;font:600 16px -apple-system,sans-serif;margin-top:16px;text-align:center}
+.dg{display:block;width:100%;padding:11px;margin-top:8px;border:1px solid #f2b8c8;background:none;color:#c0486f;border-radius:14px;font:inherit}
+.rw{display:flex;gap:8px;align-items:center}.rw input{margin:0}.rw button{padding:10px 14px;border:0;border-radius:14px;background:var(--pk);color:#fff;font:inherit;white-space:nowrap}
+.chip{display:inline-block;padding:5px 12px;margin:3px 4px 3px 0;border-radius:99px;background:rgba(255,255,255,.8);border:1px solid var(--br);font-size:14px}
+.cd{padding:12px 14px;margin-bottom:10px}.cd h3{margin:0 0 6px}.cd p{margin:0}
+.tk{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px}.tk span{flex:1}
+.tk small{display:block;color:var(--mut);font-size:12px}.tk.dn span{text-decoration:line-through;color:var(--mut)}
+.tk button{border:0;background:none;font-size:20px;color:var(--mut)}
+.tk .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--pk);color:var(--pk);font-size:14px;padding:0}
+.tk .star.on{color:#f5a623}
+.sum{display:flex;gap:10px;margin-bottom:12px}.sum div{flex:1;padding:12px 14px}.sum b{display:block;font-size:19px}.sum small{color:var(--mut)}
+.pkb{margin:0 6px 6px 0;padding:9px 14px;border-radius:14px;border:1px solid var(--br);background:rgba(255,255,255,.75);font:inherit;color:var(--ink);text-align:left}
+.pkb.on{background:var(--pk);color:#fff}.pkb small{display:block;font-size:11px;opacity:.85}
+.wn{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.r2{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid rgba(255,255,255,.8)}
+.bx{padding:14px;margin-bottom:12px}
+</style></head><body>
+<div class="bg"><i style="width:300px;height:300px;background:#ffb8d6;top:-60px;left:-80px"></i><i style="width:260px;height:260px;background:#e3c4ff;top:38%;right:-90px"></i><i style="width:320px;height:320px;background:#ffd0e3;bottom:-80px;left:10%"></i></div>
+<div id="app"><main id="v"></main></div>
+<nav class="glass" id="nav">
+<button data-a="tab" data-v="cal"><span>📅</span>Календарь</button>
+<button data-a="tab" data-v="free"><span>✨</span>Свободно</button>
+<button data-a="tab" data-v="money"><span>💰</span>Деньги</button>
+<button data-a="tab" data-v="task"><span>✅</span>Задачи</button></nav>
+<button class="fab" id="fab" data-a="add">+</button>
+<div id="ov" hidden><div id="sh" class="glass"></div></div>
+<script>
+const $=s=>document.querySelector(s),P=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+P(d.getMonth()+1)+"-"+P(d.getDate());
+const pd=s=>{const a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])};
+const wdOf=d=>(d.getDay()+6)%7,hm=m=>P(Math.floor(m/60))+":"+P(m%60),pm=s=>{const a=s.split(":");return +a[0]*60+ +a[1]};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rub=n=>n.toLocaleString("ru-RU")+" ₽";
+const DF=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"],DN=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+const MN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const MG=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const dm=d=>d.getDate()+" "+MG[d.getMonth()];
+const KEY="raspisanie-v1";
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign({st:{},base:[],extra:[],skip:{},meta:{},pk:{},tasks:[],bk:0},S||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=iso(new Date());
+const mondayOf=d=>addD(new Date(d.getFullYear(),d.getMonth(),d.getDate()),-wdOf(d));
+let V={tab:"cal",sel:today,mon:pd(today.slice(0,8)+"01"),wk:mondayOf(new Date()),cur:null,ftxt:""};
+/* сетка свободных окон: пятница и суббота не входят */
+const hs=a=>a.map(h=>h*60);
+const GRID={0:hs([16,17,18,19,20,21]),1:hs([16,17,18,19,20,21]),2:hs([13,14,15,18,19,20,21]),3:hs([16,17,18,19,20,21]),6:[750,810,870,930,990,1050,1110,1170,1230]};
+const stu=id=>S.st[id]||{name:"?",price:0};
+const M=k=>S.meta[k]||{};
+const setM=(o,p)=>Object.assign(S.meta[o.k]=S.meta[o.k]||{},{sid:o.sid,d:o.date},p);
+const price=o=>{const m=M(o.k);return m.price!=null?m.price:(stu(o.sid).price||0)};
+const mk=o=>o.sid+"|"+o.date.slice(0,7);
+const isPaid=o=>M(o.k).paid||(stu(o.sid).pkg&&S.pk[mk(o)]);
+function occ(date){const ds=iso(date),w=wdOf(date),r=[];
+ S.base.forEach(b=>{const k=b.id+"|"+ds;if(b.wd===w&&!S.skip[k])r.push({k,sid:b.sid,t:b.t,date:ds,base:1})});
+ S.extra.forEach(x=>{if(x.date===ds)r.push({k:x.id,sid:x.sid,t:x.t,date:ds,base:0})});
+ return r.sort((a,b)=>a.t-b.t)}
+function free(date){const g=GRID[wdOf(date)];if(!g)return null;const u=occ(date).filter(o=>M(o.k).s!=="c");return g.filter(s=>!u.some(o=>o.t<s+60&&o.t+60>s))}
+const doneAll=()=>Object.entries(S.meta).filter(([k,m])=>m.s==="d").map(([k,m])=>({k,sid:m.sid,date:m.d}));
+const dl=d=>{const n=Math.round((pd(d)-pd(today))/864e5);return n===0?"сегодня":n===1?"завтра":n>1?"через "+n+" дн.":"просрочено на "+(-n)+" дн."};
+const hasData=()=>Object.keys(S.st).length>0;
+
+function banner(){const t=S.tasks.filter(x=>x.p&&!x.done).sort((a,b)=>(a.d||"9")>(b.d||"9")?1:-1).slice(0,3);
+ return t.length?`<button class="nt glass" data-a="tab" data-v="task"><b>Не забыть</b>${t.map(x=>`<div>★ ${esc(x.t)}${x.d?" · "+dl(x.d):""}</div>`).join("")}</button>`:""}
+function bkBanner(){return hasData()&&(!S.bk||Date.now()-S.bk>6048e5)?`<button class="nt glass" data-a="data"><b>Сделайте копию данных</b><div class="mut">Нажмите, чтобы сохранить файл на случай потери записей</div></button>`:""}
+
+function rCal(){
+ const f=V.mon,mo=f.getMonth(),st=addD(f,-wdOf(f));let g=DN.map(x=>`<div class="wh">${x}</div>`).join("");
+ for(let i=0;i<42;i++){const d=addD(st,i),ds=iso(d);
+  g+=`<button class="dc${d.getMonth()!==mo?" o":""}${ds===V.sel?" s":""}${ds===today?" t":""}" data-a="day" data-v="${ds}">${d.getDate()}<u${occ(d).some(o=>M(o.k).s!=="c")?"":" hidden"}></u></button>`}
+ const sd=pd(V.sel),L=occ(sd);
+ const list=L.length?L.map(o=>{const m=M(o.k);return `<button class="ls glass${m.s==="c"?" cx":""}" data-a="les" data-v="${esc(o.k)}"><b>${hm(o.t)}</b><span><strong>${esc(stu(o.sid).name)}</strong>${m.c?`<em>${esc(m.c)}</em>`:""}</span><i>${m.s==="d"?"✓ ":m.s==="c"?"✕ ":""}${isPaid(o)?"₽":""}</i></button>`}).join(""):`<p class="mut" style="text-align:center">Занятий нет</p>`;
+ const empty=hasData()?"":`<div class="glass bx"><b>Пока пусто</b><p class="mut">Загрузите файл с вашим расписанием или добавьте первый урок кнопкой «+».</p><button class="pr" data-a="data">Загрузить копию</button></div>`;
+ return `<div class="hd"><h1>Расписание</h1><button class="gb" data-a="data">⚙︎</button></div>${bkBanner()}${banner()}${empty}
+ <div class="cal glass"><div class="cn"><button class="gb" data-a="mp">‹</button><b>${MN[mo]} ${f.getFullYear()}</b><button class="gb" data-a="mn">›</button></div><div class="gr">${g}</div></div>
+ <h3 style="font-size:18px;margin:0 4px 10px">${DF[wdOf(sd)]}, ${dm(sd)}</h3>${list}`}
+
+const wnav=()=>`<div class="wn"><button class="gb" data-a="wp">‹</button><b>${dm(V.wk)} – ${dm(addD(V.wk,6))}</b><button class="gb" data-a="wn">›</button></div>`;
+function rFree(){const lines=[],cards=[];
+ for(let i=0;i<7;i++){const d=addD(V.wk,i),fr=free(d);if(!fr||iso(d)<today)continue;
+  const t=fr.map(hm);lines.push(DN[i]+" "+P(d.getDate())+"."+P(d.getMonth()+1)+": "+(t.length?t.join(", "):"всё занято"));
+  cards.push(`<div class="cd glass"><h3>${DF[i]} <small>${dm(d)}</small></h3><p>${t.length?t.map(x=>`<span class="chip">${x}</span>`).join(""):"Всё занято"}</p></div>`)}
+ V.ftxt=lines.length?"Свободное время на этой неделе:\n"+lines.join("\n"):"";
+ return `<h1>Свободные окна</h1>${wnav()}${cards.join("")||'<p class="mut" style="text-align:center">На этой неделе свободных дней нет</p>'}
+ ${lines.length?`<button class="pr" data-a="copy">Скопировать для родителей</button>`:""}<p class="mut" style="text-align:center">Пятница и суббота не входят. Отменённые и перенесённые уроки освобождают окно.</p>`}
+
+function rMoney(){const a=iso(V.wk),b=iso(addD(V.wk,6)),dn=doneAll(),wk=dn.filter(o=>o.date>=a&&o.date<=b);
+ const sum=wk.reduce((s,o)=>s+price(o),0),got=wk.filter(isPaid).reduce((s,o)=>s+price(o),0),mkey=a.slice(0,7);
+ const pks=Object.entries(S.st).filter(([i,s])=>s.pkg).map(([i,s])=>{const on=S.pk[i+"|"+mkey];return `<button class="pkb${on?" on":""}" data-a="pkm" data-v="${i}|${mkey}">${esc(s.name)}<small>${on?"оплачен":"не оплачен"}</small></button>`}).join("");
+ const dbt={};dn.filter(o=>!isPaid(o)).forEach(o=>{const x=dbt[o.sid]=dbt[o.sid]||{n:0,s:0};x.n++;x.s+=price(o)});
+ const rows=Object.entries(dbt).map(([i,x])=>`<div class="r2"><span>${esc(stu(i).name)}</span><span>${x.n} ур. · <b>${rub(x.s)}</b></span></div>`).join("");
+ const tot=Object.values(dbt).reduce((s,x)=>s+x.s,0);
+ return `<h1>Деньги</h1>${wnav()}<div class="sum"><div class="glass"><small>Проведено</small><b>${rub(sum)}</b><small>${wk.length} ур.</small></div><div class="glass"><small>Получено</small><b>${rub(got)}</b><small>ждём ${rub(sum-got)}</small></div></div>
+ <div class="glass bx"><b>Пакеты за ${MN[+mkey.slice(5)-1].toLowerCase()}</b><p class="mut" style="margin:4px 0 10px">Одна кнопка: пакет оплачен, и уроки ученика за месяц считаются оплаченными. Режим «пакетом» для ученика включается в карточке урока.</p>${pks||'<span class="mut">Пока нет учеников с пакетом</span>'}</div>
+ <div class="glass bx"><b>Кто мне должен</b>${rows||'<p class="mut" style="margin:6px 0 0">Всё оплачено 🎀</p>'}${rows?`<div class="r2"><b>Всего</b><b>${rub(tot)}</b></div>`:""}<p class="mut" style="margin:8px 0 0">Считаются уроки со статусом «Проведён».</p></div>`}
+
+function rTask(){const T=[...S.tasks].sort((a,b)=>(a.done-b.done)||(b.p-a.p)||((a.d||"9")>(b.d||"9")?1:-1));
+ return `<h1>Задачи</h1><div class="glass bx"><input id="tt" placeholder="Новая задача"><div class="rw" style="margin-top:8px"><input id="td" type="date"><label class="ck2" style="margin:0;white-space:nowrap"><input id="tp" type="checkbox">★ важная</label></div><button class="pr" style="margin-top:10px" data-a="tadd">Добавить</button></div>
+ ${T.map(t=>`<div class="tk glass${t.done?" dn":""}"><button class="ck" data-a="tdone" data-v="${t.id}">${t.done?"✓":""}</button><span>${esc(t.t)}${t.d?`<small>${dm(pd(t.d))} · ${dl(t.d)}</small>`:""}</span><button class="star${t.p?" on":""}" data-a="tpr" data-v="${t.id}">★</button><button data-a="tdel" data-v="${t.id}">×</button></div>`).join("")||'<p class="mut" style="text-align:center">Задач пока нет</p>'}
+ <button class="pr" data-a="ics">Напоминания в Календарь iPhone</button><p class="mut" style="text-align:center">Важные задачи с датой попадут в Календарь с оповещениями: за 3 дня, за день и в день события в 9:00.</p>`}
+
+function render(){const b=V.tab;$("#v").innerHTML=b==="cal"?rCal():b==="free"?rFree():b==="money"?rMoney():rTask();
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===b));$("#fab").hidden=b!=="cal"}
+
+/* окна */
+const open=h=>{$("#sh").innerHTML=h;$("#ov").hidden=false};
+const close=()=>{$("#ov").hidden=true;V.cur=null;render()};
+const getO=()=>V.cur&&occ(pd(V.cur.date)).find(o=>o.k===V.cur.k);
+function openLes(){const o=getO();if(!o)return close();const m=M(o.k),s=stu(o.sid),pkp=s.pkg&&S.pk[mk(o)],d=pd(o.date);
+ open(`<h2>${esc(s.name)}<small>${DF[wdOf(d)]}, ${dm(d)}, ${hm(o.t)}</small></h2>
+ <div class="bt"><button data-a="st" data-v="d" class="${m.s==="d"?"on":""}">Проведён</button><button data-a="st" data-v="c" class="${m.s==="c"?"on":""}">Отменён</button><button data-a="paid" class="${isPaid(o)?"on":""}">${pkp?"Оплачен пакетом":isPaid(o)?"Оплачено":"Не оплачено"}</button></div>
+ <label>Комментарий к уроку<textarea data-f="lc" rows="2" placeholder="Домашка, что проверить…">${esc(m.c)}</textarea></label>
+ <label>Сумма за урок, ₽<input data-f="lp" type="number" inputmode="numeric" value="${price(o)}"></label>
+ <h3>Ученик: ${esc(s.name)}</h3>
+ <label>Постоянная заметка<textarea data-f="sn" rows="3">${esc(s.note)}</textarea></label>
+ <label>Класс<input data-f="scl" value="${esc(s.cl)}"></label>
+ <label>Имя родителя<input data-f="spar" value="${esc(s.par)}"></label>
+ <label>Телефон родителя<input data-f="sph" type="tel" value="${esc(s.ph)}"></label>
+ <label>Цена урока по умолчанию, ₽<input data-f="spr" type="number" inputmode="numeric" value="${s.price||0}"></label>
+ <label class="ck2"><input data-f="spk" type="checkbox"${s.pkg?" checked":""}>Платит пакетом в начале месяца</label>
+ <h3>Перенести (только этот раз)</h3><div class="rw"><input type="date" id="mvd" value="${o.date}"><input type="time" id="mvt" value="${hm(o.t)}"><button data-a="mv">Ок</button></div>
+ <button class="dg" data-a="del">Удалить только в этот день</button>${o.base?`<button class="dg" data-a="delb">Убрать из основного расписания навсегда</button>`:""}
+ <button class="pr" data-a="close">Готово</button>`)}
+function openAdd(){open(`<h2>Новый урок</h2>
+ <label>Ученик<input id="an" list="sl" placeholder="Имя"><datalist id="sl">${Object.values(S.st).map(s=>`<option value="${esc(s.name)}">`).join("")}</datalist></label>
+ <label>Цена за урок, ₽ (если новый ученик)<input id="ap" type="number" inputmode="numeric"></label>
+ <label>Дата<input id="ad" type="date" value="${V.sel}"></label><label>Время<input id="at" type="time" value="18:00"></label>
+ <label class="ck2" style="margin-top:14px"><input id="aw" type="checkbox">Каждую неделю (в основное расписание)</label>
+ <button class="pr" data-a="addok">Добавить</button><button class="dg" data-a="close">Отмена</button>`)}
+function openData(){open(`<h2>Данные<small>${S.bk?"Последняя копия: "+new Date(S.bk).toLocaleDateString("ru-RU"):"Копий ещё не было"}</small></h2>
+ <p class="mut">Все записи хранятся только на этом телефоне. Открывайте приложение с иконки на экране «Домой», не из Safari.</p>
+ <button class="pr" data-a="bk">Сохранить копию</button>
+ <label class="pr" style="cursor:pointer">Загрузить копию<input type="file" id="fi" accept=".json,application/json" hidden></label>
+ <button class="dg" data-a="close">Закрыть</button>`)}
+
+async function out(name,type,text){const f=new File([text],name,{type});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}}catch(e){if(e.name==="AbortError")return false}
+ const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;a.click();return true}
+function ics(){const z=new Date().toISOString().replace(/[-:]|\.\d+/g,""),L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//raspisanie//RU"];
+ S.tasks.filter(t=>t.p&&!t.done&&t.d).forEach(t=>{const d=t.d.replace(/-/g,""),e=iso(addD(pd(t.d),1)).replace(/-/g,"");
+  L.push("BEGIN:VEVENT","UID:"+t.id+"@raspisanie","DTSTAMP:"+z,"DTSTART;VALUE=DATE:"+d,"DTEND;VALUE=DATE:"+e,"SUMMARY:"+t.t.replace(/[,;\n]/g," "));
+  [["-P2DT15H","Через 3 дня"],["-PT15H","Завтра"],["PT9H","Сегодня"]].forEach(([r,x])=>L.push("BEGIN:VALARM","TRIGGER:"+r,"ACTION:DISPLAY","DESCRIPTION:"+x,"END:VALARM"));L.push("END:VEVENT")});
+ L.push("END:VCALENDAR");return L.join("\r\n")}
+
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b){if(e.target.id==="ov")close();return}
+ const a=b.dataset.a,v=b.dataset.v,o=getO();
+ switch(a){
+ case "tab":V.tab=v;render();break;
+ case "day":V.sel=v;V.mon=pd(v.slice(0,8)+"01");render();break;
+ case "mp":V.mon=new Date(V.mon.getFullYear(),V.mon.getMonth()-1,1);render();break;
+ case "mn":V.mon=new Date(V.mon.getFullYear(),V.mon.getMonth()+1,1);render();break;
+ case "wp":V.wk=addD(V.wk,-7);render();break;
+ case "wn":V.wk=addD(V.wk,7);render();break;
+ case "les":V.cur={k:v,date:V.sel};openLes();break;
+ case "add":openAdd();break;
+ case "data":openData();break;
+ case "close":close();break;
+ case "st":setM(o,{s:M(o.k).s===v?"":v});save();openLes();break;
+ case "paid":if(stu(o.sid).pkg)S.pk[mk(o)]=!S.pk[mk(o)];else setM(o,{paid:!M(o.k).paid});save();openLes();break;
+ case "pkm":S.pk[v]=!S.pk[v];save();render();break;
+ case "mv":{const nd=$("#mvd").value,nt=pm($("#mvt").value||"00:00");if(!nd)break;const m=M(o.k);
+  if(o.base){S.skip[o.k]=1;const id="x"+Date.now();S.extra.push({id,sid:o.sid,date:nd,t:nt});S.meta[id]={c:m.c,price:m.price}}
+  else{const x=S.extra.find(z=>z.id===o.k);x.date=nd;x.t=nt;if(S.meta[o.k]){S.meta[o.k].d=nd}}
+  save();V.sel=nd;V.mon=pd(nd.slice(0,8)+"01");close();break}
+ case "del":if(o.base)S.skip[o.k]=1;else{S.extra=S.extra.filter(z=>z.id!==o.k);delete S.meta[o.k]}save();close();break;
+ case "delb":if(confirm("Убрать ученика из основного расписания на все недели? Прошедшие записи останутся.")){S.base=S.base.filter(z=>z.id!==o.k.split("|")[0]);save();close()}break;
+ case "addok":{const n=$("#an").value.trim(),d=$("#ad").value;if(!n||!d)break;const t=pm($("#at").value||"18:00"),pr=$("#ap").value;
+  let id=Object.keys(S.st).find(i=>S.st[i].name.toLowerCase()===n.toLowerCase());
+  if(!id){id="s"+Date.now();S.st[id]={name:n,price:+pr||0,pkg:false,par:"",ph:"",cl:"",note:""}}
+  if($("#aw").checked)S.base.push({id:"b"+Date.now(),sid:id,wd:wdOf(pd(d)),t});else S.extra.push({id:"x"+Date.now(),sid:id,date:d,t});
+  save();V.sel=d;V.mon=pd(d.slice(0,8)+"01");close();break}
+ case "copy":try{await navigator.clipboard.writeText(V.ftxt);b.textContent="Скопировано ✓"}catch(x){prompt("Скопируйте текст:",V.ftxt)}break;
+ case "tadd":{const t=$("#tt").value.trim();if(!t)break;S.tasks.push({id:"t"+Date.now(),t,d:$("#td").value,p:$("#tp").checked,done:false});save();render();break}
+ case "tdone":{const t=S.tasks.find(x=>x.id===v);t.done=!t.done;save();render();break}
+ case "tpr":{const t=S.tasks.find(x=>x.id===v);t.p=!t.p;save();render();break}
+ case "tdel":S.tasks=S.tasks.filter(x=>x.id!==v);save();render();break;
+ case "ics":if(!S.tasks.some(t=>t.p&&!t.done&&t.d)){alert("Нет важных задач с датой");break}await out("напоминания.ics","text/calendar",ics());break;
+ case "bk":if(await out("raspisanie-копия-"+today+".json","application/json",JSON.stringify(S))){S.bk=Date.now();save();openData()}break}});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.id==="an"){const i=Object.keys(S.st).find(i=>S.st[i].name.toLowerCase()===t.value.trim().toLowerCase());if(i)$("#ap").value=S.st[i].price;return}
+ const f=t.dataset.f,o=getO();if(!f||!o)return;const v=t.type==="checkbox"?t.checked:t.value,s=S.st[o.sid];
+ if(f==="lc")setM(o,{c:v});else if(f==="lp")setM(o,{price:v===""?null:+v});
+ else if(f==="sn")s.note=v;else if(f==="scl")s.cl=v;else if(f==="spar")s.par=v;else if(f==="sph")s.ph=v;
+ else if(f==="spr")s.price=+v||0;else if(f==="spk")s.pkg=v;
+ save();if(f==="spk")openLes()});
+document.addEventListener("change",e=>{if(e.target.id!=="fi")return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.st||!d.base)throw 0;if(hasData()&&!confirm("Заменить текущие данные загруженной копией?"))return;
+  S=Object.assign({st:{},base:[],extra:[],skip:{},meta:{},pk:{},tasks:[],bk:0},d);save();close()}catch(x){alert("Файл не похож на копию расписания")}};
+ r.readAsText(e.target.files[0])});
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
