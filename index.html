@@ -96,7 +96,7 @@ const mondayOf=d=>addD(new Date(d.getFullYear(),d.getMonth(),d.getDate()),-wdOf(
 let V={tab:"cal",sel:today,mon:pd(today.slice(0,8)+"01"),wk:mondayOf(new Date()),cur:null,ftxt:""};
 /* сетка свободных окон: пятница и суббота не входят */
 const hs=a=>a.map(h=>h*60);
-const GRID={0:hs([16,17,18,19,20,21]),1:hs([16,17,18,19,20,21]),2:hs([13,14,15,18,19,20,21]),3:hs([16,17,18,19,20,21]),6:[750,810,870,930,990,1050,1110,1170,1230]};
+const GRID={0:hs([16,17,18,19,20,21]),1:hs([16,17,18,19,20,21]),2:hs([13,14,15,18,19,20,21]),3:hs([16,17,18,19,20,21]),6:[630,690,750,810,870,930,990,1050,1110,1170,1230]};
 const stu=id=>S.st[id]||{name:"?",price:0};
 const M=k=>S.meta[k]||{};
 const setM=(o,p)=>Object.assign(S.meta[o.k]=S.meta[o.k]||{},{sid:o.sid,d:o.date},p);
